@@ -1,7 +1,7 @@
 # QShield 🛡️
 ### AI-Powered Parametric Income Protection for Gig Workers
 
-> Automatically detects when a delivery worker can't work due to rain, heat, AQI, curfew, or platform outage - and pays them instantly. No forms. No waiting. No manual claims.
+> Monitors configured disruption signals (rain, heat, AQI, curfew, and platform outage) and can initiate eligible payouts automatically when defined thresholds are met.
 
 **Live Demo:** https://qshield.netlify.app
 **Backend API + Swagger:** https://qshield-backend-nf8y.onrender.com/docs
@@ -16,22 +16,17 @@ https://docs.google.com/presentation/d/1ggr2NQygJuR3Gvm5y1P_9aWJAURSr2q6/edit?us
 
 ## What is QShield?
 
-QShield is a weekly insurance product for Q-commerce delivery workers (Zepto, Blinkit, Swiggy Instamart). When something outside a worker's control stops them from working, QShield automatically detects it and sends money to their wallet — no human involved.
+QShield is a prototype weekly income-protection platform for Q-commerce delivery workers (Zepto, Blinkit, Swiggy Instamart). When a configured disruption threshold is met, the oracle can initiate an eligible payout and update the worker's wallet.
 
-This is called **parametric insurance**: instead of asking "did you lose income?", the system asks "did this measurable event happen?" If yes, it pays out immediately.
+This is called **parametric insurance**: instead of asking "did you lose income?", the system asks "did this measurable event happen?" If yes, the system can initiate a payout according to its configured eligibility rules.
 
-Each worker gets a **personalised weekly premium** calculated by an AI model — not a flat rate. Workers who claim more pay higher premiums over time, just like real insurance.
-
----
-
-## 🔐 Admin Demo Access
-To review the fraud detection engine, risk forecasting, and the payout management system, use the following credentials:
-
-* **Admin Phone:** `0000000000`
-* **Admin Password:** `admin123`
-* **Role:** Admin Dashboard Access
+Each worker gets a **personalised weekly premium estimate** from a machine-learning model. The current model is trained on synthetic data, so its predictions are intended for demonstration rather than real-world underwriting.
 
 ---
+
+## Demo Access
+
+Use the public demo to explore the worker and admin workflows. Demo credentials are not published in this repository. For local development, configure credentials through environment variables and use private test accounts.
 
 ## The Problem
 
@@ -189,7 +184,7 @@ When a trigger fires → backend calls `POST /api/payout/create` for every eligi
 - Admin dashboard with worker list
 
 ### Phase 2: Automation
-- Zero-touch automated payouts - oracle fires, payout creates, no human needed
+- Automated payout initiation when an oracle trigger meets configured eligibility rules
 - Payout cooldown - one payout per worker per trigger type per day (409 if duplicate)
 - Wallet system - workers have a balance, premiums deducted from it
 - Collect Premiums - admin deducts weekly premiums from all workers in one click
@@ -321,7 +316,7 @@ POST /api/worker/collect-premiums
 
 | Feature | Why It Matters |
 |---------|---------------|
-| Zero-touch payouts | Oracle detects threshold breach and fires payout with no human in the loop |
+| Automated payout initiation | Oracle evaluates configured thresholds and initiates eligible payouts |
 | Dynamic AI pricing | Random Forest gives each worker a personalised premium based on 9 features |
 | Claim history pricing | Workers who claim more pay higher premiums similar real insurance |
 | Live fraud scoring | Every payout scored in real time against 4 signals, flagged to admin |
@@ -346,7 +341,7 @@ POST /api/worker/collect-premiums
 
 ## Note on "Zero-Touch"
 
-The payout trigger is fully automated — no human initiates it. However, the premium collection step is currently manual (admin clicks Collect Premiums). A production deployment would automate this with a weekly scheduled job. The README previously described this as fully zero-touch, which was aspirational — the current implementation is zero-touch for payouts, manual for premium collection.
+Payout initiation is automated for configured oracle triggers, while premium collection remains a manual admin action. Curfew and platform-outage feeds are mocked, and the pricing model is trained on synthetic data; treat the system as a prototype rather than a production insurance service. The README previously described this as fully zero-touch, which was aspirational — the current implementation is zero-touch for payouts, manual for premium collection.
 
 ---
 
